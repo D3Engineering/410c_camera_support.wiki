@@ -21,22 +21,22 @@ This guide explains the steps to update a Dragoboard 410c to make use of the D3 
  
 # Updating the Software
 There are two methods for updating your board for the camera mezzanine board.  Use the pre-built release or building and deploying an image. 
- 
-Follow the instructions on github.com/96boards to flash the emmc with the release
-(Picture) Use mezzanine SW2 for reset into fastboot
-
-![switches](images/switches.png)
 
 ## Using the prebuilt release 
 
 Download the bootloader for the 16.09 camera mezzanine from D3 Github
 Download the rootfs for the Debian 16.09 release camera mezzanine from D3 Github
  
-Follow the instructions on github.com/96boards to flash the emmc with the release
-(Picture) Use mezzanine SW2 for reset into fastboot
+* Program the boot and rootfs images using fastboot
+     * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
+     * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image above for switch labeling.
  
-Run the demo scripts to see a full screen camera output
- 
+![switches](images/switches.png)
+
+* Run the demo scripts to see a full screen camera output
+```sudo /usr/local/share/d3/cam0_1080_setup.sh
+/usr/local/share/d3/cam0_gstreamer_example.sh
+```
 
 ## Building and deploying the boot and rootfs images
 * Install the prerequisite tools for compiling the kernel: build-essential device-tree-compiler kmod gcc-aarch64-linux-gnu 
@@ -97,7 +97,7 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
 
 * Program the boot and rootfs images using fastboot
      * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
-
+     * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image above for switch labeling.
 * Connect the dragonboard to Wifi
 * Install supporting applications: v4l-utils
 ```sudo apt-get update
