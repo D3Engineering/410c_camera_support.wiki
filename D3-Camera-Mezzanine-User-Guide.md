@@ -46,20 +46,22 @@ Run the demo scripts to see a full screen camera output
 [16.09 root file system image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.gz)
     * Download the 16.09 ramdisk image [16.09 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom)
     * Download the boot image tool [skales](https://source.codeaurora.org/quic/kernel/skales/)
+* Download the D3 camera mezzanine kernel repository here [camera mezzanine kernel](https://github.com/D3Engineering/linux_kernel_qcomlt)
 * Build the kernel, it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 16.09 release to have a different module namespace
 
-    ```git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
-    git clone https://source.codeaurora.org/quic/kernel/skales
-    mkdir kernel_modules
-    cd kernel
-    export ARCH=arm64
-    export CROSS_COMPILE=aarch64-linux-gnu-
-    export KERNEL_VERSION=4.4.23-camera-lt-qcom
-    export KERNEL_MODULES_PATH=kernel_modules
-    make defconfig distro.config
-    make kernel dtbs Image modules KERNELRELEASE=${KERNEL_VERSION}
-    make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}
+```git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
+git clone https://source.codeaurora.org/quic/kernel/skales
+mkdir kernel_modules
+cd kernel
+export ARCH=arm64
+export CROSS_COMPILE=aarch64-linux-gnu-
+export KERNEL_VERSION=4.4.23-camera-lt-qcom
+export KERNEL_MODULES_PATH=kernel_modules
+make defconfig distro.config
+make kernel dtbs Image modules KERNELRELEASE=${KERNEL_VERSION}
+make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}
 ```
+
 * Create the boot image
 
 ```wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
@@ -72,25 +74,47 @@ sakles/mkbootimg \
 --pagesize 2048 \
 --base 0x80000000 \
 --cmdline="root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8" \
---output dragonboard410c-boot-linux-4.4.23-camera.img```
-    
+--output dragonboard410c-boot-linux-4.4.23-camera.img
+```
+
+* Update rootfs with kernel modules, these steps require root permissions.
+* It is important that the kernel modules are update or the wifi and camera will not function
+
+```# Transform the spare image to an ext image
+simg2img linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw
+
+# resize the image to allow for the new kernel modules
+e2fsck -f linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw
+resize2fs linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw 2G
+
+# Mount the ext image and copy the kernel modules to the image
+mkdir -p rootfs_ext4/
+sudo mount -o loop linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw rootfs_ext4/
+sudo cp -r modules/lib/* rootfs_ext4/lib/
+sudo umount rootfs_ext4/
+img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img
+```
+
+* Program the boot and rootfs images using fastboot
+     * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
+
+* Connect the dragonboard to Wifi
+* Install supporting applications: v4l-utils
+```sudo apt-get update
+sudo apt-get install v4l-utils
+```
+
+* Execute the following scripts to connect the ISP components on the camera
+     * This is for 1080p output on /dev/video0 for CSI0 or J3
+```# Connect CSI0 to ISP0 output
+sudo media-ctl -v -d /dev/media0 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_rdi0":0[1]'
+# Set resolution to 1920x1080
+sudo media-ctl -v -d /dev/media0 -V '"ov5640 1-0078":0[fmt:UYVY2X8/1920x1080],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080],"msm_csid0":0[fmt:UYVY2X8/1920x1080],"msm_ispif0":0[fmt:UYVY2X8/1920x1080],"msm_vfe0_rdi0":0[fmt:UYVY2X8/1920x1080]'
+```
+* Execute application to capture and display images
+```/usr/local/share/d3/cam0_1080_setup.sh
+gst-launch-1.0 -v -e v4l2src ! glimagesink
+```
 
 
 
- 
-* Download the D3 camera mezzanine kernel repository here [camera mezzanine kernel](https://github.com/D3Engineering/linux_kernel_qcomlt)
-* 
-Download supporting repositories from linaro/Qualcomm
- 
-Compile Kernel Source
-Compile Kernel modules
-Build boot image
-Update rootfs with kernel modules
-Connect the dragonboard to wifi
-Build the camera application
-- Download the application/scripts for the camera board D3 github
-- Compile the test application to drive the display
-
-https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot
-
-# Common Problems and Troubleshooting
