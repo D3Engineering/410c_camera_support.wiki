@@ -8,6 +8,8 @@ Attach the camera mezzanine board to the dragonboard
 * Gently apply pressure to mate J1 and J8.
 * The second connector should connect while mating the first connector: J2 on the mezzanine board with J9 on the dragonboard
 
+![Mezzanine Connectors](images/mezzanine_bottom.png)
+
  
 Attach the OV5640 camera module to J3. - (picture)
 - J3 is the camera connector furthest away from the USB connector 
