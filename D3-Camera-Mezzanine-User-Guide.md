@@ -34,7 +34,8 @@ Download the rootfs for the Debian 16.09 release camera mezzanine from D3 Github
 ![switches](images/switches.png)
 
 * Run the demo scripts to see a full screen camera output
-```sudo /usr/local/share/d3/cam0_1080_setup.sh
+```
+sudo /usr/local/share/d3/cam0_1080_setup.sh
 /usr/local/share/d3/cam0_gstreamer_example.sh
 ```
 
@@ -49,7 +50,8 @@ Download the rootfs for the Debian 16.09 release camera mezzanine from D3 Github
 * Download the D3 camera mezzanine kernel repository here [camera mezzanine kernel](https://github.com/D3Engineering/linux_kernel_qcomlt)
 * Build the kernel, it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 16.09 release to have a different module namespace
 
-```git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
+```
+git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
 git clone https://source.codeaurora.org/quic/kernel/skales
 mkdir kernel_modules
 cd kernel
@@ -64,7 +66,8 @@ make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KER
 
 * Create the boot image
 
-```wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
+```
+wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
 skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/
 
 sakles/mkbootimg \
@@ -80,7 +83,8 @@ sakles/mkbootimg \
 * Update rootfs with kernel modules, these steps require root permissions.
 * It is important that the kernel modules are update or the wifi and camera will not function
 
-```# Transform the spare image to an ext image
+```
+# Transform the spare image to an ext image
 simg2img linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw
 
 # resize the image to allow for the new kernel modules
@@ -100,19 +104,22 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
      * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image above for switch labeling.
 * Connect the dragonboard to Wifi
 * Install supporting applications: v4l-utils
-```sudo apt-get update
+```
+sudo apt-get update
 sudo apt-get install v4l-utils
 ```
 
 * Execute the following scripts to connect the ISP components on the camera
      * This is for 1080p output on /dev/video0 for CSI0 or J3
-```# Connect CSI0 to ISP0 output
+```
+# Connect CSI0 to ISP0 output
 sudo media-ctl -v -d /dev/media0 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_rdi0":0[1]'
 # Set resolution to 1920x1080
 sudo media-ctl -v -d /dev/media0 -V '"ov5640 1-0078":0[fmt:UYVY2X8/1920x1080],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080],"msm_csid0":0[fmt:UYVY2X8/1920x1080],"msm_ispif0":0[fmt:UYVY2X8/1920x1080],"msm_vfe0_rdi0":0[fmt:UYVY2X8/1920x1080]'
 ```
 * Execute application to capture and display images
-```/usr/local/share/d3/cam0_1080_setup.sh
+```
+/usr/local/share/d3/cam0_1080_setup.sh
 gst-launch-1.0 -v -e v4l2src ! glimagesink
 ```
 
