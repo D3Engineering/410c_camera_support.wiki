@@ -58,20 +58,21 @@ Run the demo scripts to see a full screen camera output
     export KERNEL_MODULES_PATH=kernel_modules
     make defconfig distro.config
     make kernel dtbs Image modules KERNELRELEASE=${KERNEL_VERSION}
-    make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}```
+    make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}
+```
+* Create the boot image
 
+```wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
+skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/
 
-    ```wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
-    skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/
-
-    sakles/mkbootimg \
-    --kernel kernel/arch/arm64/boot/Image \    
-    --ramdisk initrd.img-4.4.23-linaro-lt-qcom \
-    --dt dt.img \
-    --pagesize 2048 \
-    --base 0x80000000 \
-    --cmdline="root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8" \
-    --output dragonboard410c-boot-linux-4.4.23-camera.img```
+sakles/mkbootimg \
+--kernel kernel/arch/arm64/boot/Image \    
+--ramdisk initrd.img-4.4.23-linaro-lt-qcom \
+--dt dt.img \
+--pagesize 2048 \
+--base 0x80000000 \
+--cmdline="root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8" \
+--output dragonboard410c-boot-linux-4.4.23-camera.img```
     
 
 
