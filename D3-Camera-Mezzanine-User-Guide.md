@@ -47,7 +47,8 @@ Run the demo scripts to see a full screen camera output
     * Download the 16.09 ramdisk image [16.09 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom)
     * Download the boot image tool [skales](https://source.codeaurora.org/quic/kernel/skales/)
 * Build the kernel, it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 16.09 release to have a different module namespace
-`    git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
+
+    `git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
     git clone https://source.codeaurora.org/quic/kernel/skales
     mkdir kernel_modules
     cd kernel
@@ -59,18 +60,18 @@ Run the demo scripts to see a full screen camera output
     make kernel dtbs Image modules KERNELRELEASE=${KERNEL_VERSION}
     make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}`
 
-`    wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
 
-    skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/
+    `wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom`
+    `skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/`
 
-    sakles/mkbootimg \
-    --kernel kernel/arch/arm64/boot/Image \
-    --ramdisk initrd.img-4.4.23-linaro-lt-qcom\
-    --dt dt.img \
-    --pagesize 2048 \
-    --base 0x80000000 \
-    --cmdline="root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8" \
-    --output dragonboard410c-boot-linux-4.4.23-camera.img`
+    `sakles/mkbootimg \`
+    `--kernel kernel/arch/arm64/boot/Image \`
+    `--ramdisk initrd.img-4.4.23-linaro-lt-qcom\`
+    `--dt dt.img \`
+    `--pagesize 2048 \`
+    `--base 0x80000000 \`
+    `--cmdline="root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8" \`
+    `--output dragonboard410c-boot-linux-4.4.23-camera.img`
     
 
 
