@@ -53,3 +53,5 @@ Build the camera application
 - Compile the test application to drive the display
 
 https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot
+
+# Common Problems and Troubleshooting
