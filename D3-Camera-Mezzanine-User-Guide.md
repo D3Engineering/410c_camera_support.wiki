@@ -58,7 +58,7 @@ Run the demo scripts to see a full screen camera output
     export KERNEL_MODULES_PATH=kernel_modules
     make defconfig distro.config
     make kernel dtbs Image modules KERNELRELEASE=${KERNEL_VERSION}
-    make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}````
+    make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}```
 
 
     ```wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
