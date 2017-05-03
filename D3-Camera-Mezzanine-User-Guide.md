@@ -2,7 +2,7 @@
 This guide explains the steps to update a Dragoboard 410c to make use of the D3 Camera Mezzanine board.  The OV5640 sensor setup and used for this guide.
 
 # Assembling the mezzanine board and dragonboard
-
+![Mezzanine Assembly](images/mezzanine_mating.png)
 Attach the camera mezzanine board to the dragonboard
 *  Start by lining up J1 on the mezzanine board with J8 on the dragonboard
 * Gently apply pressure to mate J1 and J8.
