@@ -36,8 +36,8 @@ Download the rootfs for the Debian 16.09 release camera mezzanine from D3 Github
 * Wait for the device to boot
 * TODO Check the kernel image, modules and camera module output
 * Run the demo scripts to see a full screen camera output
+     * This script will ask for the linaro user password as media-ctl will run as root
 ```
-sudo /usr/local/share/d3/cam0_1080_setup.sh
 /usr/local/share/d3/cam0_gstreamer_example.sh
 ```
 
