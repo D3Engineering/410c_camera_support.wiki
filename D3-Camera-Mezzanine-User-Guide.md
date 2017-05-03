@@ -26,6 +26,8 @@ Method 2
 Follow the instructions on github.com/96boards to flash the emmc with the release
 (Picture) Use mezzanine SW2 for reset into fastboot
 
+![switches](images/switches.png)
+
 # Using the prebuilt modules
 Method 1.
 Using the prebuilt release
