@@ -11,11 +11,13 @@ This guide explains the steps to update a Dragoboard 410c to make use of the D3 
 ![Mezzanine Connectors](images/mezzanine_bottom.png)
 
  
-## Attach the OV5640 camera module to J3.
+## Attach the OV5640 camera module to the Mezzanine.
 ![Camera Connection](images/camera_connection.png)
+* Attach the camera to J3 MIPI CSI-0.
 * J3 is the camera connector closest to the power cable.
 * Follow the outline on the board, the ribbon cable should point toward the outside edge of the board.
 * Plugging the camera the wrong orientation may cause damage to the camera module.
+* Software modifications may be required to use the other camera port or to use a different image orientation than shown above.
  
 # Updating the Software
 There are two methods for updating your board for the camera mezzanine board.
