@@ -41,37 +41,37 @@ Run the demo scripts to see a full screen camera output
 ## Building and deploying the boot and rootfs images
 * Install the prerequisite tools for compiling the kernel: build-essential device-tree-compiler kmod gcc-aarch64-linux-gnu 
 * Download the 96boards 16.09 release components from here [Debian 16.09 Release](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/)
-** Download the bootloader for 16.09 here [16.09 boot image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/boot-linaro-jessie-qcom-snapdragon-arm64-20161006-144.img.gz)
-** Download the rootfs for 16.09 here 
+    * Download the bootloader for 16.09 here [16.09 boot image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/boot-linaro-jessie-qcom-snapdragon-arm64-20161006-144.img.gz)
+    * Download the rootfs for 16.09 here 
 [16.09 root file system image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.gz)
-** Download the 16.09 ramdisk image [16.09 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom)
-** Download the boot image tool [skales](https://source.codeaurora.org/quic/kernel/skales/)
+    * Download the 16.09 ramdisk image [16.09 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom)
+    * Download the boot image tool [skales](https://source.codeaurora.org/quic/kernel/skales/)
 * Build the kernel, it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 16.09 release to have a different module namespace
-`git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
-git clone https://source.codeaurora.org/quic/kernel/skales
-mkdir kernel_modules
-cd kernel
-export ARCH=arm64
-export CROSS_COMPILE=aarch64-linux-gnu-
-export KERNEL_VERSION=4.4.23-camera-lt-qcom
-export KERNEL_MODULES_PATH=kernel_modules
-make defconfig distro.config
-make kernel dtbs Image modules KERNELRELEASE=${KERNEL_VERSION}
-make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}`
+`    git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
+    git clone https://source.codeaurora.org/quic/kernel/skales
+    mkdir kernel_modules
+    cd kernel
+    export ARCH=arm64
+    export CROSS_COMPILE=aarch64-linux-gnu-
+    export KERNEL_VERSION=4.4.23-camera-lt-qcom
+    export KERNEL_MODULES_PATH=kernel_modules
+    make defconfig distro.config
+    make kernel dtbs Image modules KERNELRELEASE=${KERNEL_VERSION}
+    make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KERNEL_VERSION}`
 
-`wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
+`    wget http://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom
 
-skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/
+    skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/
 
-sakles/mkbootimg \
---kernel kernel/arch/arm64/boot/Image \
---ramdisk initrd.img-4.4.23-linaro-lt-qcom\
---dt dt.img \
---pagesize 2048 \
---base 0x80000000 \
---cmdline="root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8" \
---output dragonboard410c-boot-linux-4.4.23-camera.img`
-
+    sakles/mkbootimg \
+    --kernel kernel/arch/arm64/boot/Image \
+    --ramdisk initrd.img-4.4.23-linaro-lt-qcom\
+    --dt dt.img \
+    --pagesize 2048 \
+    --base 0x80000000 \
+    --cmdline="root=/dev/disk/by-partlabel/rootfs rw rootwait console=ttyMSM0,115200n8" \
+    --output dragonboard410c-boot-linux-4.4.23-camera.img`
+    
 
 
 
