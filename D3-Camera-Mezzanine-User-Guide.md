@@ -29,10 +29,12 @@ Download the rootfs for the Debian 16.09 release camera mezzanine from D3 Github
  
 * Program the boot and rootfs images using fastboot
      * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
-     * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image above for switch labeling.
+     * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image below for switch labeling.
  
 ![switches](images/switches.png)
 
+* Wait for the device to boot
+* TODO Check the kernel image, modules and camera module output
 * Run the demo scripts to see a full screen camera output
 ```
 sudo /usr/local/share/d3/cam0_1080_setup.sh
@@ -102,6 +104,8 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
 * Program the boot and rootfs images using fastboot
      * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
      * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image above for switch labeling.
+* Reboot the device into linux
+* TODO Check the kernel image, modules and camera module output
 * Connect the dragonboard to Wifi
 * Install supporting applications: v4l-utils
 ```
@@ -111,6 +115,7 @@ sudo apt-get install v4l-utils
 
 * Execute the following scripts to connect the ISP components on the camera
      * This is for 1080p output on /dev/video0 for CSI0 or J3
+     * These scripts are available in the release here: TODO
 ```
 # Connect CSI0 to ISP0 output
 sudo media-ctl -v -d /dev/media0 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_rdi0":0[1]'
@@ -118,6 +123,7 @@ sudo media-ctl -v -d /dev/media0 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid
 sudo media-ctl -v -d /dev/media0 -V '"ov5640 1-0078":0[fmt:UYVY2X8/1920x1080],"msm_csiphy0":0[fmt:UYVY2X8/1920x1080],"msm_csid0":0[fmt:UYVY2X8/1920x1080],"msm_ispif0":0[fmt:UYVY2X8/1920x1080],"msm_vfe0_rdi0":0[fmt:UYVY2X8/1920x1080]'
 ```
 * Execute application to capture and display images
+
 ```
 /usr/local/share/d3/cam0_1080_setup.sh
 gst-launch-1.0 -v -e v4l2src ! glimagesink
