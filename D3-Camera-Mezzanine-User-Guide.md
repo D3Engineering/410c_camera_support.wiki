@@ -1,7 +1,7 @@
 
 This guide explains the steps to update a DragonBoard 410c to make use of the D3 Camera Mezzanine Board.  This guide describes the setup and use of the OV5640 Camera Module.
 
-# Assembling the Camera Mezzanine Board and DragonBoard
+# Assembling the System
 ## Attach the Camera Mezzanine Board to the DragonBoard
 ![Mezzanine Assembly](images/mezzanine_mating.png)
 *  Start by lining up J1 on the Mezzanine Board with J8 on the DragonBoard
