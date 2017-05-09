@@ -119,6 +119,7 @@ sudo apt-get install v4l-utils
 * Execute the following scripts to connect the ISP components on the camera
      * This is for 1080p output on /dev/video0 for CSI0 or J3
      * These scripts are available in the release here: [Camera Mezzanine Setup Scripts](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.4.23_1.0/d3-camera-mezzanine-examples-20170504-7.tar.gz)
+     * When using the scripts from github they should be installed to /usr/local/share/d3/
 
 ```
 # Connect CSI0 to ISP0 output
