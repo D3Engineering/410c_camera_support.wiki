@@ -30,7 +30,7 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 * Download the root file system for the Debian 16.09 release camera mezzanine from here: [Camera Root File System Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.4.23_1.0/dragonboard410c-rootfs-debian-jessie-alip-20170504-7.emmc.img.gz) 
  
 * Program the boot and rootfs images using fastboot
-     * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash in[Camera Rootfs Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.4.23_1.0/dragonboard410c-rootfs-debian-jessie-alip-20170504-7.emmc.img.gz)structions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
+     * The instructions for flashing system images can be followed from the 96boards User Guide here [Fastboot Flash Instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
      * Hold SW2 of the Camera Mezzanine Board during power on to enter fastboot.  See the image below for switch labeling.
  
 ![switches](images/switches.png)
