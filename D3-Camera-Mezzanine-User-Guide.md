@@ -18,7 +18,7 @@ This guide describes the steps to update a DragonBoard 410c to make use of the D
 * Attach the camera to J3 MIPI CSI-0.
 * J3 is the camera connector closest to the power cable.
 * Follow the outline on the board, the ribbon cable should point toward the outside edge of the board.
-* Plugging the camera the wrong orientation may cause damage to the camera module.
+* **Plugging the camera the wrong orientation may cause damage to the camera module.**
 * Software modifications may be required to use the other camera port or to use a different image orientation than shown above.
  
 # Updating the Software
