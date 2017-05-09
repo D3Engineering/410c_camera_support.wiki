@@ -1,12 +1,12 @@
 
-This guide explains the steps to update a Dragoboard 410c to make use of the D3 Camera Mezzanine board.  The OV5640 sensor setup and used for this guide.
+This guide explains the steps to update a DragonBoard 410c to make use of the D3 Camera Mezzanine Board.  This guide describes the setup and use of the OV5640 Camera Module.
 
-# Assembling the mezzanine board and dragonboard
-## Attach the camera mezzanine board to the dragonboard
+# Assembling the mezzanine board and DragonBoard
+## Attach the camera mezzanine board to the DragonBoard
 ![Mezzanine Assembly](images/mezzanine_mating.png)
-*  Start by lining up J1 on the mezzanine board with J8 on the dragonboard
+*  Start by lining up J1 on the mezzanine board with J8 on the DragonBoard
 * Gently apply pressure to mate J1 and J8.
-* The second connector should connect while mating the first connector: J2 on the mezzanine board with J9 on the dragonboard
+* The second connector should connect while mating the first connector: J2 on the mezzanine board with J9 on the DragonBoard
 
 ![Mezzanine Connectors](images/mezzanine_bottom.png)
 
@@ -106,7 +106,7 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
      * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image above for switch labeling.
 * Reboot the device into linux
 * TODO Check the kernel image, modules and camera module output
-* Connect the dragonboard to Wifi
+* Connect the DragonBoard to Wifi
 * Install supporting applications: v4l-utils
 ```
 sudo apt-get update
