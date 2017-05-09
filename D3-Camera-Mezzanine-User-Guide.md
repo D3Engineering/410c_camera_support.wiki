@@ -36,7 +36,7 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 ![switches](images/switches.png)
 
 * Wait for the device to boot
-* Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](https://github.com/D3Engineering/410c_camera_support/wiki/Camera-Mezzanine-Expected-Output-and-Troubleshooting)
+* Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](D3-Camera-Mezzanine-Expected-Output-and-Troubleshooting)
 * Run the demo scripts to see a full screen camera output
      * This script will ask for the linaro user password as media-ctl will run as root
 ```
@@ -107,7 +107,7 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
      * The instructions for flashing system images can be followed from the 96boards User Guide here: [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
      * Hold SW2 of the Camera Mezzanine Board during power on to enter fastboot.  See the image above for switch labeling.
 * Reboot the device into Linux
-* Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](https://github.com/D3Engineering/410c_camera_support/wiki/Camera-Mezzanine-Expected-Output-and-Troubleshooting)
+* Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](D3-Camera-Mezzanine-Expected-Output-and-Troubleshooting)
 
 * Connect the DragonBoard to WiFi
 * Install supporting applications: v4l-utils
