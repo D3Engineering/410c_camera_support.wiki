@@ -202,3 +202,80 @@ kernel         modules.alias.bin  modules.builtin.bin  modules.dep.bin  modules.
 modules.alias  modules.builtin    modules.dep          modules.devname  modules.softdep  modules.symbols.bin
 ```
 * If any of the above steps do not match try to rebuild the camera modules and update them in the rootfs following the instructions [Building and installing the boot and rootfs images.](https://github.com/D3Engineering/410c_camera_support/wiki/D3-Camera-Mezzanine-User-Guide#building-and-deploying-the-boot-and-rootfs-images)
+
+## Symptom - Missing media entity
+* Run the media-ctl command below to get a print out of the connected media devices.  In the case that ov5640 is missing the camera may not be connected correctly.
+
+```
+$ sudo media-ctl -d /dev/media0 -p
+
+***
+
+- entity 12: msm_vfe0_video2 (1 pad, 1 link)
+             type Node subtype V4L flags 0
+             device node name /dev/video2
+        pad0: Sink
+                <- "msm_vfe0_rdi2":1 [ENABLED,IMMUTABLE]
+
+# Note that entity 13, ov5640 1-0078 is missing
+```
+
+* Check the kernel log for output for the ov5640 driver.  In the following example the camera is either connected to J4, not in the right orientation, or not connected to the mezzanine board.
+```
+$ dmesg | grep ov5640
+[    8.096130] ov5640 1-0078: ov5640_probe: Enter, i2c addr = 0x78
+[    8.096421] ov5640 1-0078: Enable HIGH
+[    8.096434] ov5640 1-0078: Reset LOW
+[    8.099844] ov5640 1-0078: s_power 1
+[    8.112279] ov5640 1-0078: Enable LOW
+[    8.114303] ov5640 1-0078: Reset High
+[    9.285848] ov5640 1-0078: ov5640_read_reg: read reg error -22 on addr 0x78: reg=0x300a
+[    9.285852] ov5640 1-0078: could not read ID high
+[    9.285856] ov5640 1-0078: s_power 0
+```
+
+* Double check the camera connection and orientation, the camera should match the orientation below.
+![Camera Connection](images/camera_connection.png)
+
+## Symptom - Image is reversed vertically or horizontally
+* The software is configured to have the sensor installed folded over and the board oriented upright with the sensor at the top.  
+* By default horizontal flip is disabled and vertical flip is enabled.
+* If a different orientation is desired it is possible to flip the sensor by modifying the device tree or sending a V4L2 command to the camera subdevice after the video stream has started.
+### Option 1 - modifying the device tree
+* Under the kernel tree find the file 'arch/arm64/boot/dts/qcom/d3-camera-mezzanine.dtsi' and modify the camera_rear@78 component to use different flip settings for the sensor.  
+     * ovti,vflip; // setting this flag will flip the sensor vertically
+     * ovti,hflip; // setting this flag will flip the sensor horizontally
+```
+camera_rear@78 {       
+                //  Use a combination of vflip and or hflip to produce the desired sensor orientation.
+                ovti,vflip; // setting this flag will flip the sensor vertically
+                ovti,hflip; // setting this flag will flip the sensor horizontally
+};
+```
+### Option 2 - sending v4l2 subdevice control during camera streaming
+* Enable the sensor streaming by running gstreamer for the camera.
+```
+$ /usr/local/share/d3/cam0_gstreamer_example.sh
+```
+* Find the sensor subdevice using the media-ctl command, the line labeled device node name indicates the subdevice to use for the sensor.  For the 4.4 kernel release 1.0 this is nominally /dev/v4l-subdev9
+```
+$ sudo media-ctl -p -d /dev/media0
+# Note the device node for the ov5640
+- entity 13: ov5640 1-0078 (1 pad, 1 link)
+             type V4L2 subdev subtype Sensor flags 0
+             device node name /dev/v4l-subdev9
+```
+* Install and compile yavta or another application to access the subdevice.
+** yavta is available from here: [yavta](http://git.ideasonboard.org/?p=yavta.git;a=summary)
+* Use yavta or another application to set the horizontal and or vertical flip settings.
+```
+# display the current device settings
+$ ./yavta /dev/v4l-subdev9 --no-query -l
+# Note that by default horizontal flip is disabled and vertical flip is enabled.
+# control 0x00980914 `Horizontal Flip' min 0 max 1 step 1 default 0 current 0.
+# control 0x00980915 `Vertical Flip' min 0 max 1 step 1 default 1 current 1.
+# Example of changing horizontal flip, change will take place immediately if camera is streaming
+$ ./yavta /dev/v4l-subdev9 --no-query -w '0x00980914 1'
+# Example of changing vertical flip, change will take place immediately if camera is streaming
+$ ./yavta /dev/v4l-subdev9 --no-query -w '0x00980915 0'
+```
