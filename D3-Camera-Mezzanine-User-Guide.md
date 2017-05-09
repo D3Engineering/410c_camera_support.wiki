@@ -108,6 +108,7 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
      * Hold SW2 of the Camera Mezzanine Board during power on to enter fastboot.  See the image above for switch labeling.
 * Reboot the device into Linux
 * Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](https://github.com/D3Engineering/410c_camera_support/wiki/Camera-Mezzanine-Expected-Output-and-Troubleshooting)
+
 * Connect the DragonBoard to WiFi
 * Install supporting applications: v4l-utils
 ```
@@ -118,6 +119,8 @@ sudo apt-get install v4l-utils
 * Execute the following scripts to connect the ISP components on the camera
      * This is for 1080p output on /dev/video0 for CSI0 or J3
      * These scripts are available in the release here: [Camera Mezzanine Setup Scripts](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.4.23_1.0/d3-camera-mezzanine-examples-20170504-7.tar.gz)
+
+```
 # Connect CSI0 to ISP0 output
 sudo media-ctl -v -d /dev/media0 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_rdi0":0[1]'
 # Set resolution to 1920x1080
