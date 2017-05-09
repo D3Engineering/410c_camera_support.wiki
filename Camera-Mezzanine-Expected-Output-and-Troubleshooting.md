@@ -241,7 +241,7 @@ $ dmesg | grep ov5640
 * The software is configured to have the sensor installed folded over and the board oriented upright with the sensor at the top.  
 * By default horizontal flip is disabled and vertical flip is enabled.
 * If a different orientation is desired it is possible to flip the sensor by modifying the device tree or sending a V4L2 command to the camera subdevice after the video stream has started.
-### Option 1 - modifying the device tree
+### Option 1 - modifying the device tree.
 * Under the kernel tree find the file 'arch/arm64/boot/dts/qcom/d3-camera-mezzanine.dtsi' and modify the camera_rear@78 component to use different flip settings for the sensor.  
      * ovti,vflip; // setting this flag will flip the sensor vertically
      * ovti,hflip; // setting this flag will flip the sensor horizontally
