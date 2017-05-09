@@ -30,13 +30,13 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 * Download the root file system for the Debian 16.09 release camera mezzanine from here: [Camera Root File System Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.4.23_1.0/dragonboard410c-rootfs-debian-jessie-alip-20170504-7.emmc.img.gz) 
  
 * Program the boot and rootfs images using fastboot
-     * The instructions for flashing system images can be followed from the 96boards User Guide here [Fastboot Flash Instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
+     * The instructions for flashing system images can be followed from the 96boards User Guide here: [Fastboot Flash Instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
      * Hold SW2 of the Camera Mezzanine Board during power on to enter fastboot.  See the image below for switch labeling.
  
 ![switches](images/switches.png)
 
 * Wait for the device to boot
-* TODO Check the kernel image, modules and camera module output
+* Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](https://github.com/D3Engineering/410c_camera_support/wiki/Camera-Mezzanine-Expected-Output-and-Troubleshooting)
 * Run the demo scripts to see a full screen camera output
      * This script will ask for the linaro user password as media-ctl will run as root
 ```
@@ -45,13 +45,13 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 
 ## Building and deploying the boot and rootfs images
 * Install the prerequisite tools for compiling the kernel: build-essential device-tree-compiler kmod gcc-aarch64-linux-gnu 
-* Download the 96boards 16.09 release components from here [Debian 16.09 Release](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/)
-    * Download the bootloader for 16.09 here [16.09 boot image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/boot-linaro-jessie-qcom-snapdragon-arm64-20161006-144.img.gz)
-    * Download the rootfs for 16.09 here 
+* Download the 96boards 16.09 release components from here: [Debian 16.09 Release](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/)
+    * Download the bootloader for 16.09 from here: [16.09 boot image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/boot-linaro-jessie-qcom-snapdragon-arm64-20161006-144.img.gz)
+    * Download the rootfs for 16.09 from here:
 [16.09 root file system image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.gz)
-    * Download the 16.09 ramdisk image [16.09 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom)
+    * Download the 16.09 ramdisk image from here: [16.09 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom)
     * Download the boot image tool [skales](https://source.codeaurora.org/quic/kernel/skales/)
-* Download the D3 camera mezzanine kernel repository here [camera mezzanine kernel](https://github.com/D3Engineering/linux_kernel_qcomlt)
+* Download the D3 camera mezzanine kernel repository from here: [camera mezzanine kernel](https://github.com/D3Engineering/linux_kernel_qcomlt)
 * Build the kernel; it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 16.09 release to have a different module namespace
 
 ```
@@ -107,7 +107,7 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
      * The instructions for flashing system images can be followed from the 96boards User Guide here: [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
      * Hold SW2 of the Camera Mezzanine Board during power on to enter fastboot.  See the image above for switch labeling.
 * Reboot the device into Linux
-* TODO Check the kernel image, modules and camera module output
+* Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](https://github.com/D3Engineering/410c_camera_support/wiki/Camera-Mezzanine-Expected-Output-and-Troubleshooting)
 * Connect the DragonBoard to WiFi
 * Install supporting applications: v4l-utils
 ```
@@ -117,8 +117,7 @@ sudo apt-get install v4l-utils
 
 * Execute the following scripts to connect the ISP components on the camera
      * This is for 1080p output on /dev/video0 for CSI0 or J3
-     * These scripts are available in the release here: TODO
-```
+     * These scripts are available in the release here: [Camera Mezzanine Setup Scripts](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.4.23_1.0/d3-camera-mezzanine-examples-20170504-7.tar.gz)
 # Connect CSI0 to ISP0 output
 sudo media-ctl -v -d /dev/media0 -l '"msm_csiphy0":1->"msm_csid0":0[1],"msm_csid0":1->"msm_ispif0":0[1],"msm_ispif0":1->"msm_vfe0_rdi0":0[1]'
 # Set resolution to 1920x1080
