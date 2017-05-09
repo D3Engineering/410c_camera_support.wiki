@@ -1,17 +1,17 @@
 
 This guide explains the steps to update a DragonBoard 410c to make use of the D3 Camera Mezzanine Board.  This guide describes the setup and use of the OV5640 Camera Module.
 
-# Assembling the mezzanine board and DragonBoard
-## Attach the camera mezzanine board to the DragonBoard
+# Assembling the Mezzanine Board and DragonBoard
+## Attach the Camera Mezzanine Board to the DragonBoard
 ![Mezzanine Assembly](images/mezzanine_mating.png)
-*  Start by lining up J1 on the mezzanine board with J8 on the DragonBoard
+*  Start by lining up J1 on the Mezzanine Board with J8 on the DragonBoard
 * Gently apply pressure to mate J1 and J8.
-* The second connector should connect while mating the first connector: J2 on the mezzanine board with J9 on the DragonBoard
+* The second connector should connect while mating the first connector: J2 on the Mezzanine Board with J9 on the DragonBoard
 
 ![Mezzanine Connectors](images/mezzanine_bottom.png)
 
  
-## Attach the OV5640 camera module to the Mezzanine.
+## Attach the OV5640 camera module to the Mezzanine Board.
 ![Camera Connection](images/camera_connection.png)
 * Attach the camera to J3 MIPI CSI-0.
 * J3 is the camera connector closest to the power cable.
@@ -20,7 +20,7 @@ This guide explains the steps to update a DragonBoard 410c to make use of the D3
 * Software modifications may be required to use the other camera port or to use a different image orientation than shown above.
  
 # Updating the Software
-There are two methods for updating your board for the camera mezzanine board.  Use the pre-built release or building and deploying an image. 
+There are two methods for updating your board for the Camera Mezzanine Board.  Use the pre-built release or building and deploying an image. 
 
 ## Using the prebuilt release 
 
@@ -29,7 +29,7 @@ There are two methods for updating your board for the camera mezzanine board.  U
  
 * Program the boot and rootfs images using fastboot
      * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash in[Camera Rootfs Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.4.23_1.0/dragonboard410c-rootfs-debian-jessie-alip-20170504-7.emmc.img.gz)structions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
-     * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image below for switch labeling.
+     * Hold SW2 of the Camera Mezzanine Board during power on to enter fastboot.  See the image below for switch labeling.
  
 ![switches](images/switches.png)
 
