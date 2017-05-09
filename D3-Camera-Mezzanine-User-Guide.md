@@ -22,7 +22,7 @@ This guide describes the steps to update a DragonBoard 410c to make use of the D
 * Software modifications may be required to use the other camera port or to use a different image orientation than shown above.
  
 # Updating the Software
-There are two methods for updating your board for the Camera Mezzanine Board.  Use the pre-built release or building and deploying an image. 
+There are two methods for updating your DragonBoard 410c to use the Camera Mezzanine Board:  Using the pre-built release or building and deploying an image. 
 
 ## Using the prebuilt release 
 
@@ -52,7 +52,7 @@ There are two methods for updating your board for the Camera Mezzanine Board.  U
     * Download the 16.09 ramdisk image [16.09 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/16.09/initrd.img-4.4.23-linaro-lt-qcom)
     * Download the boot image tool [skales](https://source.codeaurora.org/quic/kernel/skales/)
 * Download the D3 camera mezzanine kernel repository here [camera mezzanine kernel](https://github.com/D3Engineering/linux_kernel_qcomlt)
-* Build the kernel, it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 16.09 release to have a different module namespace
+* Build the kernel; it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 16.09 release to have a different module namespace
 
 ```
 git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.4.23
@@ -84,8 +84,8 @@ sakles/mkbootimg \
 --output dragonboard410c-boot-linux-4.4.23-camera.img
 ```
 
-* Update rootfs with kernel modules, these steps require root permissions.
-* It is important that the kernel modules are update or the wifi and camera will not function
+* Update rootfs with kernel modules (**these steps require root permissions**).
+* **It is important that the kernel modules are updated or the wifi and camera will not function**
 
 ```
 # Transform the spare image to an ext image
@@ -104,11 +104,11 @@ img2simg linaro-jessie-alip-qcom-snapdragon-arm64-20161006-144.img.raw linaro-je
 ```
 
 * Program the boot and rootfs images using fastboot
-     * The instructions for flashing system images can be followed from the 96boards User Guide here [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
-     * Hold SW2 of the camera mezzanine board during power on to enter fastboot.  See the image above for switch labeling.
-* Reboot the device into linux
+     * The instructions for flashing system images can be followed from the 96boards User Guide here: [96 Boards flash instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
+     * Hold SW2 of the Camera Mezzanine Board during power on to enter fastboot.  See the image above for switch labeling.
+* Reboot the device into Linux
 * TODO Check the kernel image, modules and camera module output
-* Connect the DragonBoard to Wifi
+* Connect the DragonBoard to WiFi
 * Install supporting applications: v4l-utils
 ```
 sudo apt-get update
