@@ -1,5 +1,5 @@
 
-This guide explains the steps to update a DragonBoard 410c to make use of the D3 Camera Mezzanine Board.  This guide describes the setup and use of the OV5640 Camera Module.
+This guide describes the steps to update a DragonBoard 410c to make use of the D3 Camera Mezzanine Board + OV5640 Camera Module.  **Note that the camera is only supported in Linux, NOT in Android**
 
 # Assembling the System
 ## Attach the Camera Mezzanine Board to the DragonBoard
