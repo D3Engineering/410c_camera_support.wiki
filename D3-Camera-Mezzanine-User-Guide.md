@@ -3,7 +3,7 @@ This guide describes the steps to update a DragonBoard 410c to make use of the D
 
 **Note that the camera is only supported in Linux, NOT in Android**
 
-**Code release 1.0 is performance limited to ~5 fps, and does not support auto-focus.  A performance improvement to ~20 fps and auto-focus support will be available in a forthcoming 1.1 code release**
+**Code release 1.0 is performance limited to ~5 fps, and does not support auto-focus.  A performance improvement to ~20 fps and auto-focus support will be available in a forthcoming 1.1 code release.**
 
 # Assembling the System
 ## Attach the Camera Mezzanine Board to the DragonBoard
