@@ -11,10 +11,10 @@
 # Command line options
 | Option | Description | Default |
 |---|---|---|
-|-d <device>| V4L2 Video capture device with NV12M output format | /dev/video3|
-|-s <subdevice| V4L2 Camera subdevice node | /dev/v4l-subdev10|
+|-d device| V4L2 Video capture device with NV12M output format | /dev/video3|
+|-s subdevice| V4L2 Camera subdevice node | /dev/v4l-subdev10|
 |-v| verbose output level | INFO |
-|-u <test>| Capture display test to run  | CAPTURE_DISPLAY |
+|-u test| Capture display test to run  | CAPTURE_DISPLAY |
 * It's important that device, -d, and sub-device, -s, map to the NV12 output and OV5640 camera repsectively.
      *With the pre-built images for this release -d /dev/video3 and -s /dev/v4l-subdev10 are the correct values.
 * To determine the right nodes media-ctl app may be used as shown below.
@@ -40,14 +40,15 @@ $ sudo media-ctl -d /dev/media1 -p
 
 # Run time keyboard shortcuts
 * The application accepts run time keyboard inputs to control the camera sensor.
-| Keyboard Shortcut | Description |
+
+| Shortcut | Description |
 |---|---|
-| h | Print the help menu to the console |
-| q | Quit the application cleanly |
-| a | Toggle auto-focus control between Continuous and Off |
-| f | Run auto focus once then hold the focus at that position |
-| t | Toggle between three different sensor test patterns |
-| l | Set the camera sensor to live video mode |
+|h| Print the help menu to the console |
+|q| Quit the application cleanly |
+|a| Toggle auto-focus control between Continuous and Off |
+|f| Run auto focus once then hold the focus at that position |
+|t| Toggle between three different sensor test patterns |
+|l| Set the camera sensor to live video mode |
 
 # Compilation
 * Download the source code on the dragonboard 410c [Source Code] (https://github.com/D3Engineering/410c_camera_support/tree/master/opengles_capture)
