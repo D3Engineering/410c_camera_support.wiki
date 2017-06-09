@@ -42,7 +42,7 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 * Examine the kernel boot log and V4L2 media entities to see if they match the expected output: [Troubleshooting](D3-Camera-Mezzanine-Expected-Output-and-Troubleshooting)
 * Run the demo scripts to see a full screen camera output
      * This script will ask for the linaro user password as media-ctl will run as root
-```
+```bash
 /usr/local/share/d3/cam0_gles_capture_example.sh
 ```
 
@@ -58,7 +58,7 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 * Download the D3 camera mezzanine kernel repository from here: [camera mezzanine kernel](https://github.com/D3Engineering/linux_kernel_qcomlt)
 * Build the kernel; it is strongly recommended that KERNEL_VERSION is set to a value different than the linaro 17.04 release to have a different module namespace
 
-```
+```bash
 git clone https://github.com/D3Engineering/linux_kernel_qcomlt.git -b d3/release/ov5640_4.9.27
 git clone https://source.codeaurora.org/quic/kernel/skales
 mkdir kernel_modules
@@ -74,7 +74,7 @@ make modules_install INSTALL_MOD_PATH=${KERNEL_MODULES_PATH} KERNELRELEASE=${KER
 
 * Create the boot image
 
-```
+```bash
 wget https://builds.96boards.org/releases/dragonboard410c/linaro/debian/17.04/initrd.img-4.9.27-linaro-lt-qcom
 skales/dtbTool -o dt.img -s 2048 kernel/arch/arm64/boot/dts/qcom/
 
@@ -91,7 +91,7 @@ sakles/mkbootimg \
 * Update rootfs with kernel modules (**these steps require root permissions**).
 * **It is important that the kernel modules are updated or the wifi and camera will not function**
 
-```
+```bash
 # Transform the spare image to an ext image
 simg2img linaro-stretch-alip-qcom-snapdragon-arm64-20170510-233.img linaro-stretch-alip-qcom-snapdragon-arm64-20170510-233.img.raw
 
@@ -115,7 +115,7 @@ img2simg linaro-stretch-alip-qcom-snapdragon-arm64-20170510-233.img.raw linaro-s
 
 * Connect the DragonBoard to WiFi
 * Install supporting applications: v4l-utils
-```
+```bash
 sudo apt-get update
 sudo apt-get install v4l-utils
 ```
@@ -125,7 +125,7 @@ sudo apt-get install v4l-utils
      * The NV12 or 420 format on /dev/video3 can be transformed to RGB more quickly than the UYVY 422 format with gstreamer.
      * These scripts are available in the release here: [Camera Mezzanine Setup Scripts](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1/d3-camera-mezzanine-examples-20170609-999.tar.gz)
 
-```
+```bash
 #!/bin/bash
 set +x
 # Connect CSI0 to ISP0 output
@@ -135,14 +135,23 @@ sudo media-ctl -d /dev/media1 -V '"ov5640 1-0078":0[fmt:UYVY8_2X8/1920x1080 fiel
 ```
 * Execute GStreamer application to capture and display images
 
-```
+```bash
 gst-launch-1.0 -d /dev/video3 -e v4l2src ! glimagesink &
 ```
 
-* Alternative use the proved OpenGLES capture example to display images
+* Alternatively use the proved OpenGLES capture example to display images
 * More details on the use of the OpegGLES capture example application are described here: [OpenGLES Capture Example User Guide](opengles-capture-example-user-guide)
 ```
 ./capture -d /dev/video3 -s /dev/v4l-subdev10
 ```
+* NV12 format can be configured for faster gstreamer display using vfe0_pix pipeline on /dev/video3.
+     * The script [cam0_nv12_1080_setup.sh](https://github.com/D3Engineering/410c_camera_support/blob/master/bin/cam0_nv12_1080_setup.sh) will setup the camera pipeline for NV12 format.
+     * If the pipeline was previously set for UYVY format then the entity connections must be reset first using the [cam_reset_links.sh](https://github.com/D3Engineering/410c_camera_support/blob/master/bin/cam_reset_links.sh) script.
+* UYVY format is also supported for gstreamer but not the opengles capture application.
+     * The script [cam0_uyvy_1080_setup.sh](https://github.com/D3Engineering/410c_camera_support/blob/master/bin/cam0_uyvy_1080_setup.sh) configures the camera pipeline for UYVY format.
+     * If the pipeline was previously set for NV12 format then the entity connections must be reset first using the [cam_reset_links.sh]
+
+* The [cam0_gstreamer_example.sh](https://github.com/D3Engineering/410c_camera_support/blob/master/bin/cam0_gstreamer_example.sh) script performs the reset and configures the device for UYVY before running GStreamer based capture on /dev/video0.
+* The [cam0_gles_capture_example.sh](https://github.com/D3Engineering/410c_camera_support/blob/master/bin/cam0_gles_capture_example.sh) script performs the reset and configures the device for NV12 before running the OpenGLES based capture on /dev/video3.
 
 
