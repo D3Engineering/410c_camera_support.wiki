@@ -50,7 +50,7 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 * Install the prerequisite tools for compiling the kernel: build-essential device-tree-compiler kmod 
 * Download the GNU ARM64 Compiler from here: [gcc-aarch64-linux-6.3.1](http://releases.linaro.org/components/toolchain/binaries/6.3-2017.02/aarch64-linux-gnu/gcc-linaro-6.3.1-2017.02-x86_64_aarch64-linux-gnu.tar.xz)
 * Download the 96boards 16.09 release components from here: [Debian 17.04 Release](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/17.04/)
-    * Download the bootloader for 17.04 from here: [17.04 boot image]https://builds.96boards.org/releases/dragonboard410c/linaro/debian/17.04/boot-linaro-stretch-qcom-snapdragon-arm64-20170510-233.img.gz)
+    * Download the bootloader for 17.04 from here: [17.04 boot image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/17.04/boot-linaro-stretch-qcom-snapdragon-arm64-20170510-233.img.gz)
     * Download the rootfs for 17.04 from here:
 [17.04 root file system image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/17.04/linaro-stretch-alip-qcom-snapdragon-arm64-20170510-233.img.gz)
     * Download the 17.04 ramdisk image from here: [17.04 ramdisk image](https://builds.96boards.org/releases/dragonboard410c/linaro/debian/17.04/initrd.img-4.9.27-linaro-lt-qcom)
