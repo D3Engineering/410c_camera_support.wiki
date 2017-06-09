@@ -3,6 +3,7 @@
 ## [Driver Code Organization](Kernel-Driver-Organization)
 ## [Adding a Second Sensor](D3-Camera-Mezzanine-Secondary-Sensor)
 ## [Troubleshooting](D3-Camera-Mezzanine-Expected-Output-and-Troubleshooting)
+## [OpenGLES Capture Example](OpenGLES-Capture-Example-User-Guide)
 
 # Previous Releases
 ## [Release v1.0 Kernel v4.4 User's Guide](Release-1.0-Kernel-4.4-D3-Camera-Mezzanine-User-Guide)
