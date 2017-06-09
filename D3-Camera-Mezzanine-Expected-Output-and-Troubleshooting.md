@@ -4,38 +4,46 @@ The application media-ctl can be used to determine if the ov5640 was successfull
 ```
 $ lsmod
 Module                  Size  Used by
-joydev                 11727  0 
-bnep                   18397  2 
-venus                  64810  0 
-videobuf2_dma_sg       11848  1 venus
-v4l2_mem2mem           15875  1 venus
-wcn36xx                70557  0
+venus_enc              24576  0
+venus_dec              20480  0
+qcom_wcnss_pil         16384  0
+ov5640                 32768  1
+venus_core             61440  2 venus_dec,venus_enc
+qcom_camss             73728  0
+videobuf2_dma_sg       24576  3 venus_dec,qcom_camss,venus_enc
+mdt_loader             16384  2 qcom_wcnss_pil,venus_core
+videobuf2_memops       16384  1 videobuf2_dma_sg
+v4l2_mem2mem           24576  3 venus_dec,venus_enc,venus_core
+videobuf2_v4l2         24576  4 venus_dec,qcom_camss,venus_enc,v4l2_mem2mem
+qcom_cci               53248  1 ov5640
+videobuf2_core         45056  6 venus_dec,qcom_camss,venus_enc,venus_core,v4l2_mem2mem,videobuf2_v4l2
+msm_rng                16384  0
+rng_core               20480  1 msm_rng
+ip_tables              24576  0
+x_tables               36864  1 ip_tables
 ```
 
 * Examine the kernel log for ov5640 driver setup
 ```
 # Nominal camera output after boot from kernel 4.4 release 1.0
 $ dmesg | grep ov5640
-[    3.878778] ov5640 1-0078: ov5640_probe: Enter, i2c addr = 0x78
-[    3.885253] ov5640 1-0078: Enable HIGH
-[    3.885476] ov5640 1-0078: Reset LOW
-[    3.889065] ov5640 1-0078: could not power up OV5640
-[    8.223590] ov5640 1-0078: ov5640_probe: Enter, i2c addr = 0x78
-[    8.223930] ov5640 1-0078: Enable HIGH
-[    8.223946] ov5640 1-0078: Reset LOW
-[    8.230002] ov5640 1-0078: s_power 1
-[    8.243494] ov5640 1-0078: Enable LOW
-[    8.245510] ov5640 1-0078: Reset High
-[    8.391337] ov5640 1-0078: OV5640 detected at address 0x78
-[    8.392814] ov5640 1-0078: s_power 0
-[    8.395786] ov5640 1-0078: ov5640_entity_init_cfg: Enter
-[   12.433576] ov5640 1-0078: ov5640_entity_init_cfg: Enter
+[    9.989777] ov5640 1-0078: ov5640_probe: Enter, i2c addr = 0x78
+[    9.990406] ov5640 1-0078: Enable HIGH
+[    9.994825] ov5640 1-0078: Reset LOW
+[   10.010628] ov5640 1-0078: s_power 1
+[   10.030308] ov5640 1-0078: Enable LOW
+[   10.032359] ov5640 1-0078: Reset High
+[   10.248660] ov5640 1-0078: OV5640 detected at address 0x78
+[   10.250110] ov5640 1-0078: s_power 0
+[   10.250188] ov5640 1-0078: ov5640_entity_init_cfg: Enter
+[   10.268694] ov5640 1-0078: ov5640_open: Enter
+[   10.268698] ov5640 1-0078: ov5640_entity_init_cfg: Enter
 ```
 
 * Run the media-ctl command below to get a print out of the connected media devices.  Look for the entity: ov5640 1-0078, and that it should be connected to csiphy0 when the camera is installed in J3.
 ```
-# Nominal media entity setup after boot from kernel 4.4 release 1.0
-$ sudo media-ctl -d /dev/media0 -p
+# Nominal media entity setup after NV12 setup for cam0 on kernel 4.9 release 1.1
+$ sudo media-ctl -d /dev/media1 -p
 Media controller API version 0.1.0
 
 Media device information
@@ -49,134 +57,134 @@ driver version  0.0.0
 
 Device topology
 - entity 1: msm_csiphy0 (2 pads, 3 links)
-            type V4L2 subdev subtype Unknown flags 0
+            type Node subtype V4L flags 0
             device node name /dev/v4l-subdev0
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
                 <- "ov5640 1-0078":0 [ENABLED,IMMUTABLE]
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
-                -> "msm_csid0":0 []
+                -> "msm_csid0":0 [ENABLED]
                 -> "msm_csid1":0 []
 
-- entity 2: msm_csiphy1 (2 pads, 2 links)
-            type V4L2 subdev subtype Unknown flags 0
+- entity 4: msm_csiphy1 (2 pads, 2 links)
+            type Node subtype V4L flags 0
             device node name /dev/v4l-subdev1
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
                 -> "msm_csid0":0 []
                 -> "msm_csid1":0 []
 
-- entity 3: msm_csid0 (2 pads, 4 links)
-            type V4L2 subdev subtype Unknown flags 0
+- entity 7: msm_csid0 (2 pads, 4 links)
+            type Node subtype V4L flags 0
             device node name /dev/v4l-subdev2
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
+                <- "msm_csiphy0":1 [ENABLED]
+                <- "msm_csiphy1":1 []
+        pad1: Source
+                -> "msm_ispif0":0 [ENABLED]
+                -> "msm_ispif1":0 []
+
+- entity 10: msm_csid1 (2 pads, 4 links)
+             type Node subtype V4L flags 0
+             device node name /dev/v4l-subdev3
+        pad0: Sink
                 <- "msm_csiphy0":1 []
                 <- "msm_csiphy1":1 []
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
                 -> "msm_ispif0":0 []
                 -> "msm_ispif1":0 []
 
-- entity 4: msm_csid1 (2 pads, 4 links)
-            type V4L2 subdev subtype Unknown flags 0
-            device node name /dev/v4l-subdev3
+- entity 13: msm_ispif0 (2 pads, 6 links)
+             type Node subtype V4L flags 0
+             device node name /dev/v4l-subdev4
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
-                <- "msm_csiphy0":1 []
-                <- "msm_csiphy1":1 []
-        pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
-                -> "msm_ispif0":0 []
-                -> "msm_ispif1":0 []
-
-- entity 5: msm_ispif0 (2 pads, 5 links)
-            type V4L2 subdev subtype Unknown flags 0
-            device node name /dev/v4l-subdev4
-        pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
-                <- "msm_csid0":1 []
+                <- "msm_csid0":1 [ENABLED]
                 <- "msm_csid1":1 []
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
                 -> "msm_vfe0_rdi0":0 []
                 -> "msm_vfe0_rdi1":0 []
                 -> "msm_vfe0_rdi2":0 []
+                -> "msm_vfe0_pix":0 [ENABLED]
 
-- entity 6: msm_ispif1 (2 pads, 5 links)
-            type V4L2 subdev subtype Unknown flags 0
-            device node name /dev/v4l-subdev5
+- entity 16: msm_ispif1 (2 pads, 6 links)
+             type Node subtype V4L flags 0
+             device node name /dev/v4l-subdev5
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
                 <- "msm_csid0":1 []
                 <- "msm_csid1":1 []
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
                 -> "msm_vfe0_rdi0":0 []
                 -> "msm_vfe0_rdi1":0 []
                 -> "msm_vfe0_rdi2":0 []
+                -> "msm_vfe0_pix":0 []
 
-- entity 7: msm_vfe0_rdi0 (2 pads, 3 links)
-            type V4L2 subdev subtype Unknown flags 0
-            device node name /dev/v4l-subdev6
+- entity 19: msm_vfe0_rdi0 (2 pads, 3 links)
+             type Node subtype V4L flags 0
+             device node name /dev/v4l-subdev6
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
                 <- "msm_ispif0":1 []
                 <- "msm_ispif1":1 []
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
                 -> "msm_vfe0_video0":0 [ENABLED,IMMUTABLE]
 
-- entity 8: msm_vfe0_video0 (1 pad, 1 link)
-            type Node subtype V4L flags 0
-            device node name /dev/video0
+- entity 22: msm_vfe0_video0 (1 pad, 1 link)
+             type Node subtype V4L flags 0
+             device node name /dev/video0
         pad0: Sink
                 <- "msm_vfe0_rdi0":1 [ENABLED,IMMUTABLE]
 
-- entity 9: msm_vfe0_rdi1 (2 pads, 3 links)
-            type V4L2 subdev subtype Unknown flags 0
-            device node name /dev/v4l-subdev7
+- entity 28: msm_vfe0_rdi1 (2 pads, 3 links)
+             type Node subtype V4L flags 0
+             device node name /dev/v4l-subdev7
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
                 <- "msm_ispif0":1 []
                 <- "msm_ispif1":1 []
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
                 -> "msm_vfe0_video1":0 [ENABLED,IMMUTABLE]
 
-- entity 10: msm_vfe0_video1 (1 pad, 1 link)
+- entity 31: msm_vfe0_video1 (1 pad, 1 link)
              type Node subtype V4L flags 0
              device node name /dev/video1
         pad0: Sink
                 <- "msm_vfe0_rdi1":1 [ENABLED,IMMUTABLE]
 
-- entity 11: msm_vfe0_rdi2 (2 pads, 3 links)
-             type V4L2 subdev subtype Unknown flags 0
+- entity 37: msm_vfe0_rdi2 (2 pads, 3 links)
+             type Node subtype V4L flags 0
              device node name /dev/v4l-subdev8
         pad0: Sink
-                [fmt:UYVY2X8/1920x1080 field:none]
                 <- "msm_ispif0":1 []
                 <- "msm_ispif1":1 []
         pad1: Source
-                [fmt:UYVY2X8/1920x1080 field:none]
                 -> "msm_vfe0_video2":0 [ENABLED,IMMUTABLE]
 
-- entity 12: msm_vfe0_video2 (1 pad, 1 link)
+- entity 40: msm_vfe0_video2 (1 pad, 1 link)
              type Node subtype V4L flags 0
              device node name /dev/video2
         pad0: Sink
                 <- "msm_vfe0_rdi2":1 [ENABLED,IMMUTABLE]
 
-- entity 13: ov5640 1-0078 (1 pad, 1 link)
-             type V4L2 subdev subtype Sensor flags 0
+- entity 46: msm_vfe0_pix (2 pads, 3 links)
+             type Node subtype V4L flags 0
              device node name /dev/v4l-subdev9
+        pad0: Sink
+                <- "msm_ispif0":1 [ENABLED]
+                <- "msm_ispif1":1 []
+        pad1: Source
+                -> "msm_vfe0_video3":0 [ENABLED,IMMUTABLE]
+
+- entity 49: msm_vfe0_video3 (1 pad, 1 link)
+             type Node subtype V4L flags 0
+             device node name /dev/video3
+        pad0: Sink
+                <- "msm_vfe0_pix":1 [ENABLED,IMMUTABLE]
+
+- entity 87: ov5640 1-0078 (1 pad, 1 link)
+             type V4L2 subdev subtype Sensor flags 0
+             device node name /dev/v4l-subdev10
         pad0: Source
-                [fmt:UYVY2X8/1920x1080 field:none
+                [fmt:UYVY8_2X8/1920x1080 field:none
                  crop:(0,0)/1920x1080]
                 -> "msm_csiphy0":0 [ENABLED,IMMUTABLE]
+
 ```
 
 # Troubleshooting
@@ -185,19 +193,31 @@ Device topology
 ```
 $ lsmod
 Module                  Size  Used by
-joydev                 11727  0 
-bnep                   18397  2 
-venus                  64810  0 
-videobuf2_dma_sg       11848  1 venus
-v4l2_mem2mem           15875  1 venus
-wcn36xx                70557  0
+venus_enc              24576  0
+venus_dec              20480  0
+qcom_wcnss_pil         16384  0
+ov5640                 32768  1
+venus_core             61440  2 venus_dec,venus_enc
+qcom_camss             73728  0
+videobuf2_dma_sg       24576  3 venus_dec,qcom_camss,venus_enc
+mdt_loader             16384  2 qcom_wcnss_pil,venus_core
+videobuf2_memops       16384  1 videobuf2_dma_sg
+v4l2_mem2mem           24576  3 venus_dec,venus_enc,venus_core
+videobuf2_v4l2         24576  4 venus_dec,qcom_camss,venus_enc,v4l2_mem2mem
+qcom_cci               53248  1 ov5640
+videobuf2_core         45056  6 venus_dec,qcom_camss,venus_enc,venus_core,v4l2_mem2mem,videobuf2_v4l2
+msm_rng                16384  0
+rng_core               20480  1 msm_rng
+ip_tables              24576  0
+x_tables               36864  1 ip_tables
+
 ```
 * run uname to get the name of the kernel and compare it to the module directory in /lib/modules. There should be a matching directory with the module dependencies installed.
 ```
 $ uname -r
-4.4.23-camera-lt-qcom
+4.9-camera-lt-qcom
 
-$ ls /lib/modules/4.4.23-camera-lt-qcom
+$ ls /lib/modules/4.9-camera-lt-qcom
 kernel         modules.alias.bin  modules.builtin.bin  modules.dep.bin  modules.order    modules.symbols
 modules.alias  modules.builtin    modules.dep          modules.devname  modules.softdep  modules.symbols.bin
 ```
@@ -207,17 +227,38 @@ modules.alias  modules.builtin    modules.dep          modules.devname  modules.
 * Run the media-ctl command below to get a print out of the connected media devices.  In the case that ov5640 is missing the camera may not be connected correctly.
 
 ```
-$ sudo media-ctl -d /dev/media0 -p
+$ sudo media-ctl -d /dev/media1 -p
 
 ***
 
-- entity 12: msm_vfe0_video2 (1 pad, 1 link)
+- entity 49: msm_vfe0_video3 (1 pad, 1 link)
              type Node subtype V4L flags 0
-             device node name /dev/video2
+             device node name /dev/video3
         pad0: Sink
-                <- "msm_vfe0_rdi2":1 [ENABLED,IMMUTABLE]
+                <- "msm_vfe0_pix":1 [ENABLED,IMMUTABLE]
 
-# Note that entity 13, ov5640 1-0078 is missing
+# Note that entity 87, ov5640 1-0078 is missing
+```
+
+* Note that from version 4.4 to version 4.9 the media device has switched from /dev/media0 to /dev/media1.
+     * Find and use the media device related to qcom-camss.
+
+```
+$ sudo media-ctl -d /dev/media0 -p 
+Media controller API version 0.1.0
+
+Media device information
+------------------------
+driver          msm_cci 
+***
+
+# CCI is the incorrect media device
+$ sudo media-ctl -d /dev/media1 -p 
+------------------------
+driver          qcom-camss
+model           Qualcomm Camera Subsystem
+***
+# qcom-camss is the correct media device.
 ```
 
 * Check the kernel log for output for the ov5640 driver.  In the following example the camera is either connected to J4, not in the right orientation, or not connected to the mezzanine board.
@@ -257,25 +298,29 @@ camera_rear@78 {
 ```
 $ /usr/local/share/d3/cam0_gstreamer_example.sh
 ```
-* Find the sensor subdevice using the media-ctl command, the line labeled device node name indicates the subdevice to use for the sensor.  For the 4.4 kernel release 1.0 this is nominally /dev/v4l-subdev9
+* Find the sensor subdevice using the media-ctl command, the line labeled device node name indicates the subdevice to use for the sensor.  For the 4.9 kernel release 1.1 this is nominally /dev/v4l-subdev10
 ```
-$ sudo media-ctl -p -d /dev/media0
+$ sudo media-ctl -p -d /dev/media1
 # Note the device node for the ov5640
-- entity 13: ov5640 1-0078 (1 pad, 1 link)
+- entity 87: ov5640 1-0078 (1 pad, 1 link)
              type V4L2 subdev subtype Sensor flags 0
-             device node name /dev/v4l-subdev9
+             device node name /dev/v4l-subdev10
+        pad0: Source
+                [fmt:UYVY8_2X8/1920x1080 field:none
+                 crop:(0,0)/1920x1080]
+                -> "msm_csiphy0":0 [ENABLED,IMMUTABLE]
 ```
 * Install and compile yavta or another application to access the subdevice.
 ** yavta is available from here: [yavta](http://git.ideasonboard.org/?p=yavta.git;a=summary)
 * Use yavta or another application to set the horizontal and or vertical flip settings.
 ```
 # display the current device settings
-$ ./yavta /dev/v4l-subdev9 --no-query -l
+$ ./yavta /dev/v4l-subdev10 --no-query -l
 # Note that by default horizontal flip is disabled and vertical flip is enabled.
 # control 0x00980914 `Horizontal Flip' min 0 max 1 step 1 default 0 current 0.
 # control 0x00980915 `Vertical Flip' min 0 max 1 step 1 default 1 current 1.
 # Example of changing horizontal flip, change will take place immediately if camera is streaming
-$ ./yavta /dev/v4l-subdev9 --no-query -w '0x00980914 1'
+$ ./yavta /dev/v4l-subdev10 --no-query -w '0x00980914 1'
 # Example of changing vertical flip, change will take place immediately if camera is streaming
-$ ./yavta /dev/v4l-subdev9 --no-query -w '0x00980915 0'
+$ ./yavta /dev/v4l-subdev10 --no-query -w '0x00980915 0'
 ```
