@@ -1,4 +1,4 @@
-# [Release v1.1 Linux Kernel v4.9](https://github.com/D3Engineering/410c_camera_support/releases/tag/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1.1)
+# [Release v1.1.1 Linux Kernel v4.9](https://github.com/D3Engineering/410c_camera_support/releases/tag/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1.1)
 **This guide is support release v1.1.1 Linux Kernel v4.9.**
 
 
