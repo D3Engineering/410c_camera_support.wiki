@@ -1,5 +1,5 @@
-# [Release v1.1 Linux Kernel v4.9](https://github.com/D3Engineering/410c_camera_support/releases/tag/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1)
-**This guide is support release v1.1 Linux Kernel v4.9.**
+# [Release v1.1 Linux Kernel v4.9](https://github.com/D3Engineering/410c_camera_support/releases/tag/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1.1)
+**This guide is support release v1.1.1 Linux Kernel v4.9.**
 
 
 This guide describes the steps to update a DragonBoard 410c to make use of the D3 DesignCore Camera Mezzanine Board + OV5640 Camera Module.  
@@ -29,8 +29,8 @@ There are two methods for updating your DragonBoard 410c to use the Camera Mezza
 
 ## Using the prebuilt release 
 
-* Download the bootloader for the 17.04 camera mezzanine from here: [Camera Boot Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1/dragonboard410c-boot-linux-20170609-999.img.gz) 
-* Download the root file system for the Debian 17.04 release camera mezzanine from here: [Camera Root File System Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1/dragonboard410c-rootfs-debian-stretch-alip-20170609-999.emmc.img.gz) 
+* Download the bootloader for the 17.04 camera mezzanine from here: [Camera Boot Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1.1/dragonboard410c-boot-linux-20170630-13.img.gz) 
+* Download the root file system for the Debian 17.04 release camera mezzanine from here: [Camera Root File System Image](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1.1/dragonboard410c-rootfs-debian-stretch-alip-20170630-13.emmc.img.gz) 
  
 * Program the boot and rootfs images using fastboot
      * The instructions for flashing system images can be followed from the 96boards User Guide here: [Fastboot Flash Instructions](https://github.com/96boards/documentation/wiki/Dragonboard-410c-Installation-Guide-for-Linux-and-Android#install-android-or-debian-using-fastboot)
@@ -123,7 +123,7 @@ sudo apt-get install v4l-utils
 * Execute the following scripts to connect the ISP components on the camera
      * This is for 1080p NV12M output on /dev/video3 for CSI0 or J3
      * The NV12 or 420 format on /dev/video3 can be transformed to RGB more quickly than the UYVY 422 format with gstreamer.
-     * These scripts are available in the release here: [Camera Mezzanine Setup Scripts](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1/d3-camera-mezzanine-examples-20170609-999.tar.gz)
+     * These scripts are available in the release here: [Camera Mezzanine Setup Scripts](https://github.com/D3Engineering/410c_camera_support/releases/download/D3%2FRELEASE%2FOV5640_QCOMLT_4.9_1.1.1/d3-camera-mezzanine-examples-20170630-13.tar.gz)
 
 ```bash
 #!/bin/bash
