@@ -223,6 +223,20 @@ modules.alias  modules.builtin    modules.dep          modules.devname  modules.
 ```
 * If any of the above steps do not match try to rebuild the camera modules and update them in the rootfs following the instructions [Building and installing the boot and rootfs images.](https://github.com/D3Engineering/410c_camera_support/wiki/D3-Camera-Mezzanine-User-Guide#building-and-deploying-the-boot-and-rootfs-images)
 
+* Check that the modem firmware files are available on the target. If the files listed below are missing from the lib/firmware folder then they should be installed to the rootfs.  
+* Note: Release 1.1 was missing the firmware files.  Please use Release 1.1.1.
+
+```
+$ ls /lib/firmware/wcnss.*
+wcnss.b00  wcnss.b01  wcnss.b02  wcnss.b04  wcnss.b06  wcnss.b09  wcnss.b10  wcnss.b11  wcnss.mdt
+```
+
+
+* If the modules are available and match the kernel uname and firmware files are on the target then look for any errors in the kernel log.
+```
+$ dmesg | grep wcnss
+```
+
 ## Symptom - Missing media entity
 * Run the media-ctl command below to get a print out of the connected media devices.  In the case that ov5640 is missing the camera may not be connected correctly.
 
